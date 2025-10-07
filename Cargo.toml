@@ -1,0 +1,36 @@
+[package]
+name = "h3-example"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+h3-quinn = {version = "0.0.10", features = ["tracing", "datagram"]}
+anyhow = "1.0"
+bytes = "1"
+futures = "0.3"
+http = "1"
+quinn = { version = "0.11", default-features = false, features = [
+    "runtime-tokio",
+    "rustls",
+    "ring",
+] }
+rcgen = { version = "0.13" }
+rustls = { version = "0.23", default-features = false, features = [
+    "logging",
+    "ring",
+    "std",
+] }
+rustls-native-certs = "0.7"
+structopt = "0.3"
+tokio = { version = "1.27", features = ["full"] }
+tracing = "0.1.37"
+tracing-subscriber = { version = "0.3", default-features = false, features = [
+    "fmt",
+    "ansi",
+    "env-filter",
+    "time",
+    "tracing-log",
+] }
+octets = "0.3.0"
+h3 = { version = "0.0.8", features = ["tracing"] }
+h3-webtransport = "0.1.2"
